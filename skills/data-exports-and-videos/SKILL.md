@@ -1,6 +1,6 @@
 ---
 name: data-exports-and-videos
-description: Look at the user's Data exports (their own Oktio.app data sent to their own BigQuery, Google Cloud Storage or S3; Oktio Pro), read an export's run history and run one now, and list, follow and delete the user's videos (winner videos, winner kits, Year Recap). Use when the user asks about a data export, an export's last run or errors, wants to export now, or asks which videos they have, whether a video is ready, or wants to delete a video. Also for Download my data: asking for the file with all their data and checking whether it is ready.
+description: Look at the user's Data exports (their own Oktio.app data sent to their own BigQuery, Google Cloud Storage or S3; Oktio Pro), read an export's run history and run one now, and list, follow and delete the user's videos (winner videos, winner kits, Year Recap). Use when the user asks about a data export, an export's last run or errors, wants to export now, or asks which videos they have, whether a video is ready, or wants to delete a video. Also for Download my data (asking for the file with all their data and checking whether it is ready).
 ---
 
 **Data exports (Oktio Pro).** A Data export copies the user's own Oktio.app data to a destination the user owns. It is not Download my data (`request_data_download`): do not mix the two up.
