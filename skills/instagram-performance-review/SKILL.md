@@ -1,6 +1,6 @@
 ---
 name: instagram-performance-review
-description: Review how an Instagram account is performing using Oktio.app data. Use when the user asks how their Instagram is doing, wants a weekly or monthly recap, asks which posts or formats worked, why reach or engagement changed, when their followers are online or when they should post.
+description: Review how an Instagram account is performing using Oktio.app data. Use when the user asks how their Instagram is doing, wants a weekly or monthly recap, asks which posts or formats worked, why reach or engagement changed, when their followers are online or when they should post. Also for their growth goals, which hashtags work, how people react in comments, the profile scan and their Year Recap.
 ---
 
 Review the account with the Oktio.app connector's tools. Use only numbers the tools return.
@@ -21,6 +21,15 @@ Review the account with the Oktio.app connector's tools. Use only numbers the to
    - `sponsored_posts`: posts marked as paid partnerships against the user's other posts.
    A section without data comes back empty with a reason; say so instead of guessing.
 6. Call `get_smart_insights` for best posting times and recommendations.
+
+**When the user asks for more than the review:**
+- **Goals.** `get_goals` shows each target with the last 30 days' progress. `update_goal` sets one (`engagement_rate_30d` in percent, `avg_reach_30d`, `followers_growth_30d`): repeat the type and the number and call it after the user says yes.
+- **Hashtags** (Oktio Pro). `get_hashtag_intelligence` covers the user's own posts of the last 90 days.
+- **Reactions in comments** (Oktio Pro). `get_sentiment` shows the mood of the comments; `not_ready` means nothing was computed yet, so do not report the zeros. `refresh_sentiment` starts a new analysis in the background: call it when the user asks, then read `get_sentiment` after `etaSeconds`. Turning it on or changing its window is `update_account_preferences`.
+- **Profile scan.** `get_profile_scan` is the short walk through their numbers over 90 days. A step with `available: false` has no value: give its reason, never zeros.
+- **Year Recap.** `get_year_recap` is their year from their own posts. Say what the numbers are as the tool describes them (views are not people reached). `publish_year_recap` makes a public signed page that anyone with the link can see, and publishing again updates the same link: tell the user that and which slides it shows, and call it only after a yes. Taking it down is done in the app.
+
+A tool that is not listed is not available on this account or connection: say so. Changes need the "Manage your account" permission the user chose when connecting.
 
 Write the review in this order:
 
