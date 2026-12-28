@@ -5,7 +5,7 @@ description: Start, join, follow and finish a Creator Challenge in Oktio.app —
 
 A Creator Challenge counts the days on which the user posted, from their own Instagram, against a target over a fixed period. Nothing here posts to Instagram.
 
-**Is it there?** The six tools (`list_challenges`, `get_challenge`, `create_challenge`, `join_challenge`, `leave_challenge`, `publish_challenge_result`) exist only when Creator Challenge is switched on for this account. If they are not in the tool list, say it is not available on this account yet and stop. Do not replace it with another tool.
+**Is it there?** The six tools (`list_challenges`, `get_challenge`, `create_challenge`, `join_challenge`, `leave_challenge`, `publish_challenge_result`) exist only when Creator Challenge is switched on for this account. If none of the six is in the tool list, say it is not available on this account yet and stop. If only `list_challenges` and `get_challenge` are there, the connection is read-only: reading works, and to start, join, leave or publish, the user reconnects Oktio.app and allows write access. Do not replace a missing tool with another one.
 
 **Which profile.** The tools act on the connection's own profile only. If the user manages other creators' profiles and it is not clear whose challenge they mean, `list_managed_profiles` shows the connection's profile; for any other profile, send them to the Oktio.app app. Joining and publishing a result are only for the account owner.
 
@@ -16,7 +16,7 @@ Usernames of the founder and other members come back marked `untrusted`: show th
 **Two steps for every change.** `create_challenge`, `join_challenge`, `leave_challenge` and `publish_challenge_result` are called first without `confirm`. Nothing changes; the answer is a `preview` and a `confirmToken`. Show the preview in plain words and stop. Call again with the same arguments plus `confirm: true` and that `confirmToken` (valid 10 minutes, once) only after the user's explicit yes to that preview. A first request such as "start it" is not that yes. If the answer carries `confirmRefused`, nothing changed: show the new preview and ask again.
 
 **Create.** Ask for the mode (`solo`, `partners` with up to 5 invited, or `group`, hosted by the user) and the user's IANA time zone (for example `Europe/Prague`); it is fixed for the challenge, so do not guess it. Then either:
-- an official one: `templateId` from `templates` with `joinable: true`, and no `format`, `startDate` or `kinds`; or
+- an official one: `templateId` from `templates`, and no `format`, `startDate` or `kinds`. `joinable: false` only means that the goal does not work out from the posts Oktio.app has stored: the confirmed call decides, and refuses with `CHALLENGE_GOAL_UNREACHABLE` if it cannot be reached; or
 - the user's own: `format` (`p12w4`: 12 days with a post in 4 weeks, `d30`: 29 of 30 days, `r8w8`: 8 reels in 8 weeks), `startDate` (today to 60 days ahead) and, if they want to narrow what counts, `kinds` (`reel`, `carousel`, `image`).
 
 The preview has the dates, the target and the limits. For `partners` and `group` the created challenge has `inviteUrl`: the user sends it themselves. Anyone with the link can join, so do not post it anywhere for them.
