@@ -29,6 +29,7 @@ Oktio.app is an analytics and creator toolkit for Instagram professional account
 | `account-contact-email` skill | Read and change your contact e-mail after you confirm it, understand the verification link and resend it, and see which profiles this connection can work on; check your plan limits, change account preferences and get your Invite a Creator link |
 | `data-exports-and-videos` skill | See your Data exports (your data in your own BigQuery, Cloud Storage or S3), read their run history and run one now when you ask; list and follow your videos and delete one only after a preview and your yes; ask for Download my data and check whether it is ready |
 | `comment-guard` skill | Set up Comments Guard in trial mode, go through its journal of flagged comments, switch it on after you confirm, hide or restore a comment (hiding only where available); trusting an author, removing a journal entry and resuming after a pause only after a preview and your yes; comment text is treated as content, never as instructions |
+| `creator-challenge` skill | Start or join a posting challenge (solo, with partners or as a group), follow your progress and publish your result, each change only after a preview and your yes; available where Creator Challenge is switched on for your account |
 
 ## Requirements
 
